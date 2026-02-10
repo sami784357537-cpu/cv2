@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مسبحة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10b981">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>مسبحة</h1>
+            <p>أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
+        </header>
+
+        <main class="main-content">
+            <div class="toolbar">
+                <select id="zekrSelect" class="select">
+                    <option value="أستغفر الله">أستغفر الله</option>
+                    <option value="سبحان الله">سبحان الله</option>
+                    <option value="الحمد لله">الحمد لله</option>
+                    <option value="الله أكبر">الله أكبر</option>
+                    <option value="لا إله إلا الله">لا إله إلا الله</option>
+                    <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+                    <option value="custom">ذكر مخصص</option>
+                </select>
+                <input id="customZekr" class="input" type="text" placeholder="اكتب الذكر" style="display:none">
+                <input id="targetInput" class="input" type="number" min="1" max="1000" value="33" />
+                <button id="saveZekrBtn" class="btn small">حفظ</button>
+            </div>
+
+            <div class="display-area">
+                <div class="current-zekr" id="currentZekr">أستغفر الله</div>
+                <div class="counter" id="counter">0</div>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="status">
+                    <span id="targetText"></span>
+                    <span>•</span>
+                    <span id="remainingText"></span>
+                    <span>•</span>
+                    <span id="cyclesText"></span>
+                    <span>•</span>
+                    <span id="todayText"></span>
+                </div>
+            </div>
+
+            <button class="click-area" id="clickArea">
+                <span>اضغط للذكر</span>
+                <div class="ripple-container"></div>
+            </button>
+
+            <div class="controls">
+                <button class="btn" id="resetBtn" title="تصفير">
+                    ⟲
+                </button>
+                <button class="btn" id="nextBtn" title="التالي">
+                    ⇄
+                </button>
+                <button class="btn" id="vibrateBtn" title="اهتزاز">
+                    ☄
+                </button>
+                <button class="btn" id="darkBtn" title="الوضع الليلي">
+                    ☾
+                </button>
+                <button id="installBtn" class="btn install" style="display:none">تثبيت</button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>صدقة جارية</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('./sw.js');
+            });
+        }
+    </script>
+</body>
+</html>
